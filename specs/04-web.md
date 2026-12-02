@@ -18,7 +18,7 @@ Next.js 15 App Router, TypeScript, Tailwind. Server Components per default; Clie
 | Rotta | Tipo | Contenuto |
 |---|---|---|
 | `/` | RSC | filtri, tabella osservazioni, card ultima sync, pulsante sync |
-| `/locations/[slug]` | RSC | riepilogo 48 h e tabella della città; slug ignoto → 404 |
+| `/locations/[slug]` | RSC | riepilogo 48 h e tabella della città; slug ignoto → pagina 404 (soft 404: con lo streaming Next può rispondere 200) |
 | `/stack` | RSC | stato di web, api, db, Sentry |
 | Server Action `syncNow` | azione | `POST /sync`, poi `revalidatePath` |
 | Server Action `triggerDebugError` | azione | chiama `/debug/boom`, solo fuori produzione |

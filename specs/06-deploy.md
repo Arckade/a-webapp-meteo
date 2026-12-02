@@ -31,6 +31,7 @@ Regione consigliata per api e db: Francoforte (UE). web segue la regione Vercel 
 | `ENVIRONMENT` | api, web | no | `development` | `production` o `preview` |
 | `SENTRY_DSN` | api | sì | vuoto | DSN del progetto |
 | `NEXT_PUBLIC_SENTRY_DSN` | web | no (pubblico) | vuoto | stesso DSN |
+| `NEXT_PUBLIC_SENTRY_TRACES_SAMPLE_RATE` | web (browser) | no | `1.0` | `0.2` |
 | `SENTRY_TRACES_SAMPLE_RATE` | api, web | no | `1.0` | `0.2` |
 | `API_BASE_URL` | web | no, ma solo server | `http://127.0.0.1:8000` | URL del servizio Render |
 | `SENTRY_AUTH_TOKEN` | web (build) | sì | assente | token per source map |
@@ -131,7 +132,7 @@ services:
 ## Vercel
 
 - Importare il repository, impostare **Root Directory** = `web`, framework Next.js, Node 22.
-- Impostare `API_BASE_URL`, `SYNC_TOKEN`, `ENVIRONMENT`, `SENTRY_TRACES_SAMPLE_RATE`, `NEXT_PUBLIC_SENTRY_DSN`, `SENTRY_AUTH_TOKEN`, `SENTRY_ORG`, `SENTRY_PROJECT`.
+- Impostare `API_BASE_URL`, `SYNC_TOKEN`, `ENVIRONMENT`, `SENTRY_TRACES_SAMPLE_RATE`, `NEXT_PUBLIC_SENTRY_TRACES_SAMPLE_RATE`, `NEXT_PUBLIC_SENTRY_DSN`, `SENTRY_AUTH_TOKEN`, `SENTRY_ORG`, `SENTRY_PROJECT`.
 - La route che invoca la sync dichiara `maxDuration = 60`; verificare che il piano consenta tale durata.
 - Nessuna configurazione CORS, né su Vercel né su Render.
 - Le preview possono puntare alla stessa api di produzione (**MAY**); in tal caso usano lo stesso `SYNC_TOKEN` cloud.

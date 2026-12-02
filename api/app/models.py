@@ -1,7 +1,7 @@
 from datetime import datetime, timezone
 from typing import Annotated
 
-from pydantic import BaseModel, PlainSerializer
+from pydantic import BaseModel, PlainSerializer, field_validator
 
 
 def _iso_z(value: datetime) -> str:
@@ -57,6 +57,11 @@ class ObservationItem(BaseModel):
     weather_code: int | None
     fetched_at: UtcDatetime
 
+    @field_validator("temperature_c", "precipitation_mm", "wind_kmh", mode="before")
+    @classmethod
+    def round_metric(cls, value: float | None) -> float | None:
+        return None if value is None else round(float(value), 1)
+
 
 class ObservationList(BaseModel):
     items: list[ObservationItem]
@@ -78,3 +83,12 @@ class SyncRunItem(BaseModel):
 
 class SyncRunList(BaseModel):
     items: list[SyncRunItem]
+
+
+class SyncResponse(BaseModel):
+    run_id: int
+    status: str
+    locations_total: int
+    rows_upserted: int
+    upstream_calls: int
+    duration_ms: int

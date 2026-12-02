@@ -111,12 +111,12 @@ Le versioni puntuali stanno nei lockfile; qui si fissano solo i major.
 │   └── requirements.txt
 ├── web/
 │   ├── src/app/page.tsx, loading.tsx, error.tsx, global-error.tsx
-│   ├── src/app/locations/[slug]/page.tsx
+│   ├── src/app/locations/[slug]/page.tsx, not-found.tsx
 │   ├── src/app/stack/page.tsx
 │   ├── src/app/actions/sync.ts, debug.ts
-│   ├── src/components/SyncCard.tsx, FiltersForm.tsx, ObservationsTable.tsx, Pagination.tsx, StatusBadge.tsx
-│   ├── src/lib/api.ts
-│   ├── instrumentation.ts, sentry.*.config.ts
+│   ├── src/components/SyncCard.tsx, SyncButton.tsx, FiltersForm.tsx, ObservationsTable.tsx, Pagination.tsx, StatusBadge.tsx, DebugButtons.tsx
+│   ├── src/lib/api.ts, format.ts
+│   ├── instrumentation.ts, instrumentation-client.ts, sentry.server.config.ts, sentry.edge.config.ts
 │   └── package.json
 ├── specs/
 ├── docs/                 # didattica derivata (da scrivere)

@@ -40,6 +40,7 @@ La sync porta dati orari da Open-Meteo a Postgres. È manuale (click) nella v1 e
 ```
 
 - Una chiamata per tutte le città richieste; l'ordine delle coordinate è quello del seed (o del sottoinsieme richiesto).
+- Con una sola città Open-Meteo restituisce un oggetto invece di una lista: il client lo normalizza a lista di un elemento.
 - 7 giorni × 24 ore = 168 righe per città; 8 città = 1344 righe.
 - Timeout 10 s; un solo retry su timeout o 5xx, con attesa 0,5 s. Nessun retry sui 4xx.
 

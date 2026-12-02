@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: meteo-api
+    runtime: python
+    plan: free
+    region: frankfurt
+    rootDir: api
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.15"
+      - key: DATABASE_URL
+        sync: false
+      - key: SYNC_TOKEN
+        sync: false
+      - key: SENTRY_DSN
+        sync: false
+      - key: ENVIRONMENT
+        value: production
+      - key: ENABLE_DEBUG_ENDPOINTS
+        value: "false"
+      - key: SENTRY_TRACES_SAMPLE_RATE
+        value: "0.2"

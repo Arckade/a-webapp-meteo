@@ -2,7 +2,7 @@
 id: SPEC-INDEX
 title: Meteo Lab — indice e convenzioni
 status: draft
-version: 0.1
+version: 0.2
 updated: 2026-12-02
 audience: [human, llm]
 ---
@@ -69,7 +69,7 @@ Una divergenza tra codice e specifica è un bug: si corregge uno dei due, mai si
 
 ## Stato
 
-- v0.1 — specifica iniziale, codice non ancora scritto.
+- v0.2 — DB, API, sync e frontend implementati in locale; deploy cloud e DSN Sentry da attivare con le credenziali.
 - Fuori scope: autenticazione utenti, notifiche, mobile, i18n, stazioni meteo reali, alta disponibilità.
 
 ## Protocollo di modifica
@@ -78,3 +78,7 @@ Una divergenza tra codice e specifica è un bug: si corregge uno dei due, mai si
 2. Incrementare `version` e `updated`; aggiornare "Stato" se cambia lo scope.
 3. Nuovo requisito = ID successivo nel documento; ID mai riusati.
 4. Aggiornare `08-lezioni.md` se il cambio aggiunge o toglie un concetto didattico.
+
+
+cd api && .venv/bin/uvicorn app.main:app --reload --port 8000
+cd web && npm run dev

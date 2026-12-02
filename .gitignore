@@ -14,6 +14,9 @@ web/out/
 .env.local
 .env.*.local
 
+# Supabase CLI (stato locale)
+supabase/.temp/
+
 # OS / editor
 .DS_Store
 *.log

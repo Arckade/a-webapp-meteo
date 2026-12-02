@@ -22,17 +22,17 @@ Rendere visibile ciò che normalmente resta invisibile: errori su due runtime di
 
 ## web (Next.js)
 
-- SDK `@sentry/nextjs`, inizializzato in `instrumentation.ts` con `sentry.server.config.ts`, `sentry.edge.config.ts`, `sentry.client.config.ts`.
+- SDK `@sentry/nextjs` v11: init server/edge in `instrumentation.ts` con `sentry.server.config.ts` e `sentry.edge.config.ts`; init browser in `instrumentation-client.ts`. `withSentryConfig` si importa da `@sentry/nextjs/config`.
 - `tracePropagationTargets: [process.env.API_BASE_URL]` per propagare `sentry-trace` e `baggage` verso FastAPI.
-- `tracesSampleRate` da `SENTRY_TRACES_SAMPLE_RATE`.
-- `sendDefaultPii: false`.
+- `tracesSampleRate` server da `SENTRY_TRACES_SAMPLE_RATE`, browser da `NEXT_PUBLIC_SENTRY_TRACES_SAMPLE_RATE`.
+- Raccolta PII disattivata esplicitamente con `dataCollection` (user info, cookie, header, query, body).
 - Release = `VERCEL_GIT_COMMIT_SHA`; source map caricate in build con `SENTRY_AUTH_TOKEN`.
 - `error.tsx` e `global-error.tsx` catturano l'eccezione e mostrano `eventId`.
 
 ## api (FastAPI)
 
 - SDK `sentry-sdk[fastapi]`, inizializzato in `app/main.py` prima della creazione dell'app.
-- Integrazioni Starlette/FastAPI di default; `traces_sample_rate` da env; `send_default_pii=False`; `max_request_body_size="never"`.
+- Integrazioni Starlette/FastAPI di default; `traces_sample_rate` da env; `data_collection` con categorie PII disattivate; `max_request_body_size="never"`.
 - Release = `RENDER_GIT_COMMIT`.
 - Gli errori di connessione DB e upstream sono catturati con tag `run_id` quando disponibile.
 
@@ -100,11 +100,11 @@ Il caricamento usa `Promise.allSettled`: nessuna card può impedire il render de
 |---|---|
 | OBS-001 | Entrambi i runtime **MUST** inizializzare Sentry con il DSN da env. |
 | OBS-002 | La trace di una sync **MUST** includere span di web e api con lo stesso `trace_id`. |
-| OBS-003 | `sendDefaultPii` **MUST** essere `false` su entrambi gli SDK. |
+| OBS-003 | La raccolta PII **MUST** essere disattivata esplicitamente (`dataCollection` su web, `data_collection` su api). |
 | OBS-004 | Token e stringhe di connessione **MUST NOT** comparire negli eventi. |
 | OBS-005 | Gli endpoint di debug **MUST** essere disabilitati in production. |
 | OBS-006 | Le source map di web **MUST** essere caricate per leggere gli stack trace. |
 | OBS-007 | Gli eventi **MUST** avere tag `service`, `environment` e release = commit. |
 | OBS-008 | I 4xx previsti **MUST NOT** generare eventi. |
 | OBS-009 | `/stack` **MUST** degradare per card, mai fallire in blocco. |
-| OBS-010 | I log di api **MUST** essere JSON su stdout e privi di segreti. |
+| OBS-010 | I log applicativi di api (eventi di sync e errori) **MUST** essere JSON su stdout e privi di segreti; i traceback possono essere multilinea. |
