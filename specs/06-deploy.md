@@ -101,7 +101,7 @@ Note operative:
 ```yaml
 services:
   - type: web
-    name: meteo-api
+    name: meteo-lab-api
     runtime: python
     plan: free
     region: frankfurt
