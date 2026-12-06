@@ -149,9 +149,16 @@ export default async function DashboardPage({
             </div>
           ) : null}
 
-          {observations && observations.items.length > 0 ? (
+          {observations && observations.total > 0 ? (
             <>
-              <ObservationsTable items={observations.items} />
+              {observations.items.length > 0 ? (
+                <ObservationsTable items={observations.items} />
+              ) : (
+                <div className="rounded-lg border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-600">
+                  Nessuna riga in questa pagina. Usa la paginazione per
+                  tornare indietro.
+                </div>
+              )}
               <Pagination
                 total={observations.total}
                 limit={observations.limit}

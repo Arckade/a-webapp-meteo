@@ -1,4 +1,5 @@
 import asyncio
+import math
 from datetime import datetime, timezone
 from typing import Any
 from zoneinfo import ZoneInfo
@@ -40,7 +41,12 @@ def parse_local_time(value: str) -> datetime:
 
 
 def _number(value: Any) -> float | None:
-    return None if value is None else float(value)
+    if value is None:
+        return None
+    number = float(value)
+    if not math.isfinite(number):
+        raise ValueError("valore numerico non finito")
+    return number
 
 
 def _integer(value: Any) -> int | None:
@@ -132,7 +138,12 @@ async def fetch_observations(
             series[name] = values
 
         for index, raw_time in enumerate(times):
-            temperature = _number(series["temperature_2m"][index])
+            try:
+                temperature = _number(series["temperature_2m"][index])
+            except (TypeError, ValueError, OverflowError) as exc:
+                raise UpstreamMalformed(
+                    "valore temperature_2m non valido", calls=calls
+                ) from exc
             if temperature is None:
                 continue
             try:
@@ -140,12 +151,16 @@ async def fetch_observations(
             except ValueError as exc:
                 raise UpstreamMalformed("timestamp non valido", calls=calls) from exc
 
-            humidity = _integer(series["relative_humidity_2m"][index])
+            try:
+                humidity = _integer(series["relative_humidity_2m"][index])
+                precipitation = _number(series["precipitation"][index])
+                wind = _number(series["wind_speed_10m"][index])
+                weather = _integer(series["weather_code"][index])
+            except (TypeError, ValueError, OverflowError) as exc:
+                raise UpstreamMalformed("valore orario non valido", calls=calls) from exc
+
             if humidity is not None:
                 humidity = max(0, min(100, humidity))
-            precipitation = _number(series["precipitation"][index])
-            wind = _number(series["wind_speed_10m"][index])
-            weather = _integer(series["weather_code"][index])
             if weather is not None:
                 weather = max(0, min(99, weather))
 

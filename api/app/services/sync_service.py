@@ -158,7 +158,15 @@ async def _finish_run(
                 error,
             )
     except Exception:
-        logger.exception(json.dumps({"event": "sync_run_close_failed", "run_id": run_id}))
+        logger.exception(
+            json.dumps(
+                {
+                    "level": "error",
+                    "event": "sync_run_close_failed",
+                    "run_id": run_id,
+                }
+            )
+        )
 
 
 async def _write_rows(pool: asyncpg.Pool, rows: list[tuple]) -> None:
@@ -178,7 +186,12 @@ async def run_sync(slugs: list[str] | None = None) -> SyncSummary:
     run_id = await _insert_run(pool, len(locations))
     logger.info(
         json.dumps(
-            {"event": "sync_started", "run_id": run_id, "locations": len(locations)}
+            {
+                "level": "info",
+                "event": "sync_started",
+                "run_id": run_id,
+                "locations": len(locations),
+            }
         )
     )
 
@@ -192,6 +205,7 @@ async def run_sync(slugs: list[str] | None = None) -> SyncSummary:
         logger.warning(
             json.dumps(
                 {
+                    "level": "warning",
                     "event": "sync",
                     "run_id": run_id,
                     "status": "error",
@@ -201,6 +215,22 @@ async def run_sync(slugs: list[str] | None = None) -> SyncSummary:
             )
         )
         raise ApiError(502, exc.code, str(exc)) from exc
+    except Exception as exc:
+        error = str(exc)[:500]
+        await _finish_run(pool, run_id, "error", 0, 0, error)
+        logger.error(
+            json.dumps(
+                {
+                    "level": "error",
+                    "event": "sync",
+                    "run_id": run_id,
+                    "status": "error",
+                    "error": error,
+                }
+            ),
+            exc_info=exc,
+        )
+        raise ApiError(500, "internal", "errore interno durante la sync") from exc
 
     try:
         await _write_rows(pool, rows)
@@ -220,6 +250,7 @@ async def run_sync(slugs: list[str] | None = None) -> SyncSummary:
     logger.info(
         json.dumps(
             {
+                "level": "info",
                 "event": "sync",
                 "run_id": run_id,
                 "status": "ok",

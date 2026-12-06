@@ -2,8 +2,8 @@
 id: SPEC-WEB
 title: Webapp Next.js
 status: draft
-version: 0.1
-updated: 2026-12-02
+version: 0.2
+updated: 2026-12-06
 audience: [human, llm]
 ---
 
@@ -67,7 +67,7 @@ Il pulsante "Genera errore API" (Server Action) compare solo se `/stats` riporta
 | vuoto | `total = 0` | messaggio e invito a sincronizzare |
 | caricamento | navigazione | `loading.tsx` con skeleton |
 | sync in corso | click | bottone disabilitato, testo "Sincronizzo…" |
-| backend in avvio | fetch lettura oltre 10 s | banner "backend in avvio, riprova"; il retry di solito riesce |
+| backend in avvio | fetch lettura oltre 55 s | banner "backend in avvio, riprova"; il retry di solito riesce |
 | degradato | `/health` fallisce | banner persistente, tabella con ultimo contenuto disponibile |
 | errore | eccezione | messaggio + `eventId` Sentry, link a `/stack` |
 | run interrotta | `running` da oltre 5 min | badge "interrotta" nella card sync |
@@ -78,7 +78,7 @@ La copy **MUST** spiegare il cold start di Render: un primo caricamento lento no
 
 ```ts
 type SyncResult =
-  | { ok: true; runId: number; rows: number; durationMs: number }
+  | { ok: true; runId: number; rows: number; locations: number; durationMs: number }
   | { ok: false; code: string; message: string; eventId?: string };
 
 async function syncNow(): Promise<SyncResult>;
@@ -93,7 +93,7 @@ async function syncNow(): Promise<SyncResult>;
 
 `web/src/lib/api.ts` è l'unico punto che conosce `API_BASE_URL` e `SYNC_TOKEN`.
 
-- `getJson<T>(path, params)` con timeout 10 s;
+- `request<T>(path, timeoutMs, init)` con timeout di lettura 55 s;
 - `postSync(body)` con timeout 60 s e header `X-Sync-Token`;
 - mappa gli errori HTTP nell'envelope `{ code, message }`;
 - nessuna funzione è importabile da un Client Component (solo `import 'server-only'`).
@@ -107,7 +107,7 @@ async function syncNow(): Promise<SyncResult>;
 | WEB-003 | Il form dei filtri **MUST** funzionare senza JavaScript (form GET). |
 | WEB-004 | `web/src/lib/api.ts` **MUST** essere marcato `server-only`. |
 | WEB-005 | `web` **MUST NOT** dichiarare dipendenze Supabase né usare `NEXT_PUBLIC_API_BASE_URL`. |
-| WEB-006 | Le letture **MUST** avere timeout di 10 s; la sync di 60 s. |
+| WEB-006 | Le letture **MUST** avere timeout di 55 s (tollera il cold start di Render); la sync di 60 s. |
 | WEB-007 | Nella v1 le letture usano `cache: 'no-store'`; l'invalidazione avviene con `revalidatePath` dopo la sync. |
 | WEB-008 | La route che invoca la sync **MUST** dichiarare `maxDuration = 60`. |
 | WEB-009 | Un errore server **MUST** mostrare un `eventId` e non esporre stack trace o dettagli interni. |

@@ -69,7 +69,7 @@ export default async function LocationPage({
     notFound();
   }
 
-  const from = isoDateInRome(-2);
+  const from = isoDateInRome(-1);
   const to = isoDateInRome(0);
 
   let items: Observation[] = [];

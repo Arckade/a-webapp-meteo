@@ -1,6 +1,7 @@
 "use client";
 
 import * as Sentry from "@sentry/nextjs";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 
 export default function ErrorPage({
@@ -23,13 +24,21 @@ export default function ErrorPage({
         L&apos;errore è stato registrato su Sentry
         {eventId ? ` con l'evento ${eventId}` : ""}.
       </p>
-      <button
-        type="button"
-        onClick={reset}
-        className="mt-4 rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700"
-      >
-        Riprova
-      </button>
+      <div className="mt-4 flex flex-wrap gap-3">
+        <button
+          type="button"
+          onClick={reset}
+          className="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700"
+        >
+          Riprova
+        </button>
+        <Link
+          href="/stack"
+          className="rounded-md border border-rose-300 px-4 py-2 text-sm font-medium text-rose-900 hover:bg-rose-100"
+        >
+          Stato dello stack
+        </Link>
+      </div>
     </div>
   );
 }

@@ -53,10 +53,21 @@ export function formatDuration(ms: number | null | undefined): string {
   return ms >= 1000 ? `${(ms / 1000).toFixed(1)} s` : `${ms} ms`;
 }
 
+const romeDateFormatter = new Intl.DateTimeFormat("en-CA", {
+  timeZone: ROME,
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
+
 export function isoDateInRome(offsetDays = 0): string {
-  const date = new Date();
-  date.setUTCDate(date.getUTCDate() + offsetDays);
-  return new Intl.DateTimeFormat("en-CA", { timeZone: ROME }).format(date);
+  const parts = romeDateFormatter.formatToParts(new Date());
+  const value = (type: string) =>
+    Number(parts.find((item) => item.type === type)?.value);
+  const date = new Date(
+    Date.UTC(value("year"), value("month") - 1, value("day") + offsetDays),
+  );
+  return date.toISOString().slice(0, 10);
 }
 
 export function weatherLabel(code: number | null): string {

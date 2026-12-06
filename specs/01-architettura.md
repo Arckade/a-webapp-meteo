@@ -2,8 +2,8 @@
 id: SPEC-ARCH
 title: Architettura
 status: draft
-version: 0.1
-updated: 2026-12-02
+version: 0.2
+updated: 2026-12-06
 audience: [human, llm]
 ---
 
@@ -49,7 +49,7 @@ web + api ──eventi e trace──▶ Sentry
 ### Lettura (`ARCH-F1`)
 
 1. Browser: `GET /?location=roma`.
-2. web (RSC) chiama `GET {API_BASE_URL}/observations` e `GET /sync-runs?limit=5`.
+2. web (RSC) chiama `GET {API_BASE_URL}/observations` e `GET /sync-runs?limit=1`.
 3. api legge la vista `observation_feed` e risponde JSON.
 4. web renderizza HTML; il browser non vede mai api né db.
 

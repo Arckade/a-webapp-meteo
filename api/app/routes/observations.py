@@ -17,7 +17,7 @@ ORDER_SQL = {
     "observed_at.desc": "observed_at desc, id desc",
     "observed_at.asc": "observed_at asc, id asc",
     "temperature_c.desc": "temperature_c desc nulls last, observed_at desc",
-    "temperature_c.asc": "temperature_c asc nulls last, observed_at asc",
+    "temperature_c.asc": "temperature_c asc nulls last, observed_at desc",
 }
 
 

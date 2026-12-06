@@ -2,8 +2,8 @@
 id: SPEC-LESSONS
 title: Mappa didattica
 status: draft
-version: 0.1
-updated: 2026-12-02
+version: 0.2
+updated: 2026-12-06
 audience: [human, llm]
 ---
 
@@ -49,7 +49,7 @@ Ogni lezione collega un concetto a un punto preciso del sistema e a un esercizio
 1. Perché il browser non chiama FastAPI? — Perché il server Next.js fa da BFF: niente CORS, nessun segreto nel client, DB irraggiungibile dal browser.
 2. Perché upsert invece di insert? — La sync può ripetersi: la chiave unica rende l'operazione idempotente.
 3. Perché la sync non cancella mai righe? — Un guasto upstream non deve distruggere lo storico; l'assenza di dati non è un dato.
-4. Cosa succede se Render è addormentato? — Primo request lento (30–60 s); le letture vanno in timeout a 10 s e mostrano un banner con retry, la sync ha 60 s.
+4. Cosa succede se Render è addormentato? — Primo request lento (30–60 s); le letture vanno in timeout a 55 s e mostrano un banner con retry, la sync ha 60 s.
 5. perché il DB non è solo una cache? — Accumula storia oltre la finestra mobile dell'API gratuita e conserva l'esito delle sync.
 6. Perché il session pooler? — È IPv4 e gestisce le connessioni; il transaction pooler richiederebbe di disabilitare i prepared statement.
 7. Perché `revalidatePath` dopo la sync? — Le pagine sono server-rendered e la cache va invalidata esplicitamente.

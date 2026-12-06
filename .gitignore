@@ -22,3 +22,6 @@ supabase/.temp/
 # OS / editor
 .DS_Store
 *.log
+
+# Avvio locale (run.sh/stop.sh)
+.run/

@@ -113,7 +113,7 @@ export default async function StackPage() {
         <div className="mt-3">
           <DebugButtons
             apiDebugEnabled={stats?.debug_enabled ?? false}
-            clientDebugEnabled={process.env.NODE_ENV === "development"}
+            clientDebugEnabled={environment === "development"}
           />
         </div>
       </section>

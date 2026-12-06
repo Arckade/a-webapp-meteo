@@ -3,7 +3,15 @@ import logging
 import re
 import ssl
 from collections.abc import AsyncIterator
-from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+from urllib.parse import (
+    SplitResult,
+    parse_qsl,
+    quote,
+    unquote,
+    urlencode,
+    urlsplit,
+    urlunsplit,
+)
 
 import asyncpg
 
@@ -21,11 +29,27 @@ def _redact(message: str) -> str:
     return re.sub(r"(?i)(password=)[^\s&]+", r"\1<redacted>", message)
 
 
+def _encode_userinfo(parts: SplitResult) -> str:
+    if parts.username is None:
+        return parts.netloc
+    userinfo = quote(unquote(parts.username), safe="")
+    if parts.password is not None:
+        userinfo += ":" + quote(unquote(parts.password), safe="")
+    host = parts.hostname or ""
+    if ":" in host:
+        host = f"[{host}]"
+    if parts.port is not None:
+        host = f"{host}:{parts.port}"
+    return f"{userinfo}@{host}"
+
+
 def normalize_dsn(url: str) -> tuple[str, ssl.SSLContext | None]:
     parts = urlsplit(url)
     query = dict(parse_qsl(parts.query))
     sslmode = query.pop("sslmode", None)
-    dsn = urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(query), parts.fragment))
+    dsn = urlunsplit(
+        (parts.scheme, _encode_userinfo(parts), parts.path, urlencode(query), parts.fragment)
+    )
     if not sslmode or sslmode == "disable":
         context = None
     elif sslmode in {"allow", "prefer", "require"}:

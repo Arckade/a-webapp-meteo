@@ -1,7 +1,9 @@
+import json
 import logging
 import os
 from contextlib import asynccontextmanager
 
+import asyncpg
 import sentry_sdk
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
@@ -10,6 +12,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from . import db
 from .config import APP_VERSION, get_settings
+from .db import _redact
 from .errors import ApiError
 from .routes import debug, health, locations, observations, sync, sync_runs
 
@@ -92,9 +95,46 @@ async def handle_http_error(
     return error_response(exc.status_code, code, str(exc.detail))
 
 
+DB_EXCEPTIONS = (
+    asyncpg.PostgresError,
+    asyncpg.InterfaceError,
+    asyncpg.InternalClientError,
+    OSError,
+)
+
+
+async def handle_db_error(request: Request, exc: Exception) -> JSONResponse:
+    logger.error(
+        json.dumps(
+            {
+                "level": "error",
+                "event": "db_error",
+                "error_type": type(exc).__name__,
+                "detail": _redact(str(exc)),
+            }
+        ),
+        exc_info=exc,
+    )
+    sentry_sdk.capture_exception(exc)
+    return error_response(503, "db_unavailable", "database non raggiungibile")
+
+
+for exc_type in DB_EXCEPTIONS:
+    app.add_exception_handler(exc_type, handle_db_error)
+
+
 @app.exception_handler(Exception)
 async def handle_unexpected_error(request: Request, exc: Exception) -> JSONResponse:
-    logger.exception("unhandled error")
+    logger.error(
+        json.dumps(
+            {
+                "level": "error",
+                "event": "unhandled_error",
+                "error_type": type(exc).__name__,
+            }
+        ),
+        exc_info=exc,
+    )
     sentry_sdk.capture_exception(exc)
     return error_response(500, "internal", "errore interno")
 
