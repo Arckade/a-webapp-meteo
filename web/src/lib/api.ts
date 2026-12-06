@@ -1,6 +1,6 @@
 import "server-only";
 
-const READ_TIMEOUT_MS = 10_000;
+const READ_TIMEOUT_MS = 55_000;
 const SYNC_TIMEOUT_MS = 60_000;
 
 export const OBSERVATION_ORDERS = [
