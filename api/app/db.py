@@ -1,4 +1,6 @@
 import asyncio
+import logging
+import re
 import ssl
 from collections.abc import AsyncIterator
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
@@ -8,8 +10,15 @@ import asyncpg
 from .config import get_settings
 from .errors import ApiError
 
+logger = logging.getLogger("meteo.api")
+
 _pool: asyncpg.Pool | None = None
 _lock = asyncio.Lock()
+
+
+def _redact(message: str) -> str:
+    message = re.sub(r"://[^@\s]+@", "://<redacted>@", message)
+    return re.sub(r"(?i)(password=)[^\s&]+", r"\1<redacted>", message)
 
 
 def normalize_dsn(url: str) -> tuple[str, ssl.SSLContext | None]:
@@ -58,6 +67,7 @@ async def get_connection() -> AsyncIterator[asyncpg.Connection]:
         pool = await ensure_pool()
         connection = await pool.acquire()
     except Exception as exc:
+        logger.warning("database unavailable: %s: %s", type(exc).__name__, _redact(str(exc)))
         raise ApiError(503, "db_unavailable", "database non raggiungibile") from exc
     try:
         yield connection
