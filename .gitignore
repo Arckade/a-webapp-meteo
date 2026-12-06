@@ -13,6 +13,8 @@ web/out/
 .env
 .env.local
 .env.*.local
+# Copia locale delle variabili Render (può contenere segreti)
+api/render-env.example
 
 # Supabase CLI (stato locale)
 supabase/.temp/
