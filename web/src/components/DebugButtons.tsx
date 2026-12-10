@@ -44,7 +44,7 @@ export default function DebugButtons({
             type="button"
             onClick={handleApiError}
             disabled={pending}
-            className="rounded-md border border-rose-300 px-3 py-1.5 text-sm font-medium text-rose-700 hover:bg-rose-50 disabled:opacity-60"
+            className="rounded-md border border-rose-300 px-3 py-1.5 text-sm font-medium text-rose-700 hover:bg-rose-50 disabled:opacity-60 dark:border-rose-800 dark:text-rose-300 dark:hover:bg-rose-950/50"
           >
             {pending ? "Genero…" : "Genera errore API"}
           </button>
@@ -53,14 +53,14 @@ export default function DebugButtons({
           <button
             type="button"
             onClick={() => setExplode(true)}
-            className="rounded-md border border-rose-300 px-3 py-1.5 text-sm font-medium text-rose-700 hover:bg-rose-50"
+            className="rounded-md border border-rose-300 px-3 py-1.5 text-sm font-medium text-rose-700 hover:bg-rose-50 dark:border-rose-800 dark:text-rose-300 dark:hover:bg-rose-950/50"
           >
             Genera errore client
           </button>
         ) : null}
       </div>
       {result ? (
-        <p className="text-xs text-rose-700">
+        <p className="text-xs text-rose-700 dark:text-rose-300">
           {result.message}
           {result.eventId ? ` — evento ${result.eventId}` : ""}
         </p>

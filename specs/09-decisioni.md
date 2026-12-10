@@ -2,8 +2,8 @@
 id: SPEC-ADR
 title: Decisioni architetturali
 status: draft
-version: 0.1
-updated: 2026-12-02
+version: 0.3
+updated: 2026-12-10
 audience: [human, llm]
 ---
 
@@ -22,6 +22,8 @@ audience: [human, llm]
 | ADR-007 | Un progetto Sentry, due SDK | accepted |
 | ADR-008 | `no-store` nella v1, caching come lezione successiva | accepted |
 | ADR-009 | Una sola api cloud, niente staging dedicato | accepted |
+| ADR-010 | Grafico temperature in SVG lato server, nessuna libreria | accepted |
+| ADR-011 | Dark mode con classe su `<html>` e script inline, nessuna dipendenza | accepted |
 
 ## Dettagli
 
@@ -43,11 +45,15 @@ audience: [human, llm]
 
 **ADR-009 — Una api cloud.** Contesto: un solo servizio Render gratuito. Decisione: preview Vercel possono puntare alla api di produzione; niente staging. Conseguenze: una sync di preview scrive sul DB di produzione; accettabile per un progetto didattico, da rivalutare con dati reali.
 
+**ADR-011 — Dark mode senza dipendenze.** Contesto: serve un tema scuro coerente con Tailwind, senza introdurre una libreria di theming e senza il lampo bianco al primo paint. Decisione: variante Tailwind basata sulla classe `dark` su `<html>`, script inline nel layout per applicare la preferenza prima del rendering, scelta persistita in `localStorage`, default da `prefers-color-scheme`. Conseguenze: il toggle è un Client Component minimo e l'SSR resta identico per tutti; senza JavaScript resta il tema chiaro.
+
+**ADR-010 — Grafico temperature in SVG lato server.** Contesto: serve mostrare l'andamento orario della temperatura nella pagina città, ma il progetto non elenca librerie di charting e limita i Client Component all'interazione locale. Decisione: il grafico è un SVG generato da un Server Component, senza dipendenze e senza JavaScript client; una tabella `sr-only` espone i valori agli screen reader e l'accessibile nome del grafico usa `aria-label`/`desc`, evitando `<title>` SVG che React 19 sposta nel `<head>`. Conseguenze: nessun bundle aggiuntivo e grafico visibile anche senza JS; niente hover/zoom evoluti, che restano possibili con una libreria client in una lezione successiva.
+
 ## Questioni aperte
 
 | Domanda | Default v1 | Evoluzione |
 |---|---|---|
-| Grafico storico delle temperature? | no | client component con libreria leggera |
+| Grafico delle temperature a 48 h? | sì, SVG server-rendered (ADR-010) | storico multi-giorno con client component e libreria leggera |
 | Sync periodica? | no | GitHub Actions con cron, non Render cron |
 | Autenticazione utenti? | no | Supabase Auth, con impatto sul confine |
 | Sync asincrona con `202` + polling? | no | solo se i timeout diventano un problema |

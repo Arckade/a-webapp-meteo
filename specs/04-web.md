@@ -2,8 +2,8 @@
 id: SPEC-WEB
 title: Webapp Next.js
 status: draft
-version: 0.2
-updated: 2026-12-06
+version: 0.4
+updated: 2026-12-10
 audience: [human, llm]
 ---
 
@@ -11,14 +11,21 @@ audience: [human, llm]
 
 ## Stack e principi
 
-Next.js 15 App Router, TypeScript, Tailwind. Server Components per default; Client Components solo per interazione locale (bottone di sync, toggle). Nessun SDK Supabase, nessuna chiamata diretta a FastAPI dal browser.
+Next.js 15 App Router, TypeScript, Tailwind. Server Components per default; Client Components solo per interazione locale (bottone di sync, toggle del tema). Nessun SDK Supabase, nessuna chiamata diretta a FastAPI dal browser.
+
+## Tema
+
+- Default: `prefers-color-scheme`; la scelta esplicita è salvata in `localStorage` con chiave `theme` (`light` o `dark`).
+- La classe `dark` su `<html>` attiva le varianti Tailwind; uno script inline nel layout la applica prima del primo paint.
+- `ThemeToggle` è un Client Component isolato: mostra l'icona dell'azione disponibile, ha nome accessibile e non causa mismatch di idratazione.
+- Senza JavaScript resta il tema chiaro: il tema è una preferenza visiva, non un requisito di funzionamento no-JS.
 
 ## Rotte
 
 | Rotta | Tipo | Contenuto |
 |---|---|---|
 | `/` | RSC | filtri, tabella osservazioni, card ultima sync, pulsante sync |
-| `/locations/[slug]` | RSC | riepilogo 48 h e tabella della città; slug ignoto → pagina 404 (soft 404: con lo streaming Next può rispondere 200) |
+| `/locations/[slug]` | RSC | riepilogo 48 h, grafico della temperatura e tabella della città; slug ignoto → pagina 404 (soft 404: con lo streaming Next può rispondere 200) |
 | `/stack` | RSC | stato di web, api, db, Sentry |
 | Server Action `syncNow` | azione | `POST /sync`, poi `revalidatePath` |
 | Server Action `triggerDebugError` | azione | chiama `/debug/boom`, solo fuori produzione |
@@ -44,6 +51,7 @@ Componenti: `FiltersForm` (form `method="GET"`), `ObservationsTable`, `Paginatio
 ## Pagina città `/locations/[slug]`
 
 - Riepilogo ultime 48 ore: temperatura minima, massima, media; precipitazione cumulata.
+- Grafico dell'andamento orario della temperatura (componente `TemperatureChart`), sulla stessa finestra di 48 ore già letta dalla pagina. È un SVG renderizzato dal Server Component, con assi in `Europe/Rome`, valori mancanti non interpolati e una tabella equivalente per screen reader. Il grafico mostra la variazione tra primo e ultimo valore disponibile.
 - Tabella oraria, stesso componente della dashboard.
 - Slug sconosciuto: `notFound()`.
 
@@ -116,3 +124,8 @@ async function syncNow(): Promise<SyncResult>;
 | WEB-012 | `/stack` **MUST** isolare i guasti per card e non fallire mai del tutto. |
 | WEB-013 | Date e ore **MUST** essere mostrate in `Europe/Rome`, esplicitando che si tratta di previsioni. |
 | WEB-014 | I pulsanti di errore volontario **MUST NOT** essere visibili in produzione. |
+| WEB-015 | Il grafico della temperatura **MUST** essere un SVG renderizzato lato server, visibile senza JavaScript, con `role="img"`, titolo/descrizione e una tabella equivalente per screen reader. |
+| WEB-016 | Il grafico **MUST** usare la stessa finestra dati e il fuso `Europe/Rome` della tabella; i valori `null` **MUST NOT** essere interpolati. |
+| WEB-017 | Tema chiaro e scuro **MUST** essere applicati tramite la classe `dark` su `<html>`; senza preferenza salvata **MUST** seguire `prefers-color-scheme`. |
+| WEB-018 | La preferenza **MUST** essere persistita in `localStorage` e applicata prima del primo paint; il toggle **MUST** avere un nome accessibile. |
+| WEB-019 | Pagine e componenti **MUST** avere varianti `dark:` per sfondi, testi, bordi e stati semantici (successo, avviso, errore). |

@@ -8,9 +8,13 @@ export const dynamic = "force-dynamic";
 
 function Card({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
-      <h2 className="text-base font-semibold text-slate-900">{title}</h2>
-      <div className="mt-3 space-y-1 text-sm text-slate-600">{children}</div>
+    <section className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+      <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
+        {title}
+      </h2>
+      <div className="mt-3 space-y-1 text-sm text-slate-600 dark:text-slate-400">
+        {children}
+      </div>
     </section>
   );
 }
@@ -45,10 +49,10 @@ export default async function StackPage() {
   return (
     <div className="space-y-6">
       <header>
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
+        <h1 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-slate-100">
           Stato dello stack
         </h1>
-        <p className="mt-1 text-sm text-slate-600">
+        <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
           Ogni card interroga un pezzo diverso dell&apos;architettura. Un guasto
           non blocca le altre.
         </p>
@@ -70,7 +74,7 @@ export default async function StackPage() {
               {stats ? <p>Latenza DB: {stats.db_latency_ms} ms</p> : null}
             </>
           ) : (
-            <p className="text-amber-700">
+            <p className="text-amber-700 dark:text-amber-300">
               Non raggiungibile{healthError ? `: ${healthError}` : "."}
             </p>
           )}
@@ -85,7 +89,9 @@ export default async function StackPage() {
               <p>Latenza: {stats.db_latency_ms} ms</p>
             </>
           ) : (
-            <p className="text-amber-700">Statistiche non disponibili.</p>
+            <p className="text-amber-700 dark:text-amber-300">
+              Statistiche non disponibili.
+            </p>
           )}
         </Card>
 
@@ -95,18 +101,18 @@ export default async function StackPage() {
             href={sentryUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-block font-medium text-slate-900 underline"
+            className="inline-block font-medium text-slate-900 underline dark:text-slate-100"
           >
             Apri il progetto Sentry
           </a>
         </Card>
       </div>
 
-      <section className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
-        <h2 className="text-base font-semibold text-slate-900">
+      <section className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
           Errori di prova
         </h2>
-        <p className="mt-1 text-sm text-slate-600">
+        <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
           Disponibili solo quando il backend espone il debug o in development.
           Servono a osservare la trace distribuita su Sentry.
         </p>

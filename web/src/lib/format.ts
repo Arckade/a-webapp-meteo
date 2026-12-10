@@ -53,6 +53,36 @@ export function formatDuration(ms: number | null | undefined): string {
   return ms >= 1000 ? `${(ms / 1000).toFixed(1)} s` : `${ms} ms`;
 }
 
+const chartTickFormatter = new Intl.DateTimeFormat("it-IT", {
+  timeZone: ROME,
+  day: "2-digit",
+  month: "2-digit",
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23",
+});
+
+const romeTimePartsFormatter = new Intl.DateTimeFormat("en-GB", {
+  timeZone: ROME,
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23",
+});
+
+export function formatChartTick(value: number | string): string {
+  return chartTickFormatter.format(new Date(value));
+}
+
+export function romeHourMinute(value: number | string): {
+  hour: number;
+  minute: number;
+} {
+  const parts = romeTimePartsFormatter.formatToParts(new Date(value));
+  const part = (type: string) =>
+    Number(parts.find((item) => item.type === type)?.value);
+  return { hour: part("hour"), minute: part("minute") };
+}
+
 const romeDateFormatter = new Intl.DateTimeFormat("en-CA", {
   timeZone: ROME,
   year: "numeric",

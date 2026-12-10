@@ -104,10 +104,10 @@ export default async function DashboardPage({
     <div className="space-y-6">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
+          <h1 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-slate-100">
             Previsioni orarie
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
             Previsioni da Open-Meteo salvate in Postgres. Filtra, ordina,
             sincronizza.
           </p>
@@ -120,7 +120,7 @@ export default async function DashboardPage({
           <FiltersForm locations={locations} values={filterValues} />
 
           {readError ? (
-            <div className="rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
+            <div className="rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900 dark:border-amber-700 dark:bg-amber-950/50 dark:text-amber-200">
               <p className="font-medium">
                 {invalidFilters
                   ? "Filtri non validi."
@@ -139,11 +139,11 @@ export default async function DashboardPage({
           ) : null}
 
           {observations && observations.total === 0 ? (
-            <div className="rounded-lg border border-dashed border-slate-300 bg-white p-8 text-center">
-              <p className="font-medium text-slate-900">
+            <div className="rounded-lg border border-dashed border-slate-300 bg-white p-8 text-center dark:border-slate-700 dark:bg-slate-900">
+              <p className="font-medium text-slate-900 dark:text-slate-100">
                 Nessun dato disponibile.
               </p>
-              <p className="mt-1 text-sm text-slate-600">
+              <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
                 Avvia la prima sincronizzazione dalla card a destra.
               </p>
             </div>
@@ -154,7 +154,7 @@ export default async function DashboardPage({
               {observations.items.length > 0 ? (
                 <ObservationsTable items={observations.items} />
               ) : (
-                <div className="rounded-lg border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-600">
+                <div className="rounded-lg border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400">
                   Nessuna riga in questa pagina. Usa la paginazione per
                   tornare indietro.
                 </div>
@@ -172,8 +172,8 @@ export default async function DashboardPage({
         <aside className="space-y-6">
           <SyncCard run={lastRun} />
 
-          <section className="rounded-lg border border-slate-200 bg-white p-5 text-sm text-slate-600 shadow-sm">
-            <h2 className="text-base font-semibold text-slate-900">
+          <section className="rounded-lg border border-slate-200 bg-white p-5 text-sm text-slate-600 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
+            <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
               Come funziona
             </h2>
             <ol className="mt-3 list-decimal space-y-2 pl-4">

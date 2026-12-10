@@ -29,31 +29,31 @@ export default function Pagination({
       aria-label="Paginazione"
       className="flex flex-wrap items-center justify-between gap-3 text-sm"
     >
-      <span className="text-slate-600">
+      <span className="text-slate-600 dark:text-slate-400">
         Pagina {current} di {totalPages} · {total} righe
       </span>
       <div className="flex gap-2">
         {current > 1 ? (
           <Link
             href={pageHref(current - 1, filters)}
-            className="rounded-md border border-slate-300 px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-100"
+            className="rounded-md border border-slate-300 px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
           >
             Precedente
           </Link>
         ) : (
-          <span className="rounded-md border border-slate-200 px-3 py-1.5 text-slate-400">
+          <span className="rounded-md border border-slate-200 px-3 py-1.5 text-slate-400 dark:border-slate-800 dark:text-slate-600">
             Precedente
           </span>
         )}
         {current < totalPages ? (
           <Link
             href={pageHref(current + 1, filters)}
-            className="rounded-md border border-slate-300 px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-100"
+            className="rounded-md border border-slate-300 px-3 py-1.5 font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
           >
             Successiva
           </Link>
         ) : (
-          <span className="rounded-md border border-slate-200 px-3 py-1.5 text-slate-400">
+          <span className="rounded-md border border-slate-200 px-3 py-1.5 text-slate-400 dark:border-slate-800 dark:text-slate-600">
             Successiva
           </span>
         )}

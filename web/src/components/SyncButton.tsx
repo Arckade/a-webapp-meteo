@@ -30,20 +30,20 @@ export default function SyncButton() {
         type="button"
         onClick={handleClick}
         disabled={pending}
-        className="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-60"
+        className="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white"
       >
         {pending ? "Sincronizzo…" : "Sincronizza ora"}
       </button>
 
       {result?.ok ? (
-        <p className="text-sm text-emerald-700">
+        <p className="text-sm text-emerald-700 dark:text-emerald-300">
           {result.rows} righe da {result.locations} città in{" "}
           {result.durationMs} ms.
         </p>
       ) : null}
 
       {result && !result.ok ? (
-        <p className="text-sm text-rose-700">
+        <p className="text-sm text-rose-700 dark:text-rose-300">
           {result.message}
           {result.eventId ? ` (evento ${result.eventId})` : ""}
         </p>

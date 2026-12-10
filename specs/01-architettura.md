@@ -2,8 +2,8 @@
 id: SPEC-ARCH
 title: Architettura
 status: draft
-version: 0.2
-updated: 2026-12-06
+version: 0.4
+updated: 2026-12-10
 audience: [human, llm]
 ---
 
@@ -114,8 +114,8 @@ Le versioni puntuali stanno nei lockfile; qui si fissano solo i major.
 │   ├── src/app/locations/[slug]/page.tsx, not-found.tsx
 │   ├── src/app/stack/page.tsx
 │   ├── src/app/actions/sync.ts, debug.ts
-│   ├── src/components/SyncCard.tsx, SyncButton.tsx, FiltersForm.tsx, ObservationsTable.tsx, Pagination.tsx, StatusBadge.tsx, DebugButtons.tsx
-│   ├── src/lib/api.ts, format.ts
+│   ├── src/components/SyncCard.tsx, SyncButton.tsx, FiltersForm.tsx, ObservationsTable.tsx, TemperatureChart.tsx, Pagination.tsx, StatusBadge.tsx, DebugButtons.tsx, ThemeToggle.tsx
+│   ├── src/lib/api.ts, format.ts, theme.ts
 │   ├── instrumentation.ts, instrumentation-client.ts, sentry.server.config.ts, sentry.edge.config.ts
 │   └── package.json
 ├── specs/

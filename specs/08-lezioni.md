@@ -2,8 +2,8 @@
 id: SPEC-LESSONS
 title: Mappa didattica
 status: draft
-version: 0.2
-updated: 2026-12-06
+version: 0.4
+updated: 2026-12-10
 audience: [human, llm]
 ---
 
@@ -32,6 +32,8 @@ Ogni lezione collega un concetto a un punto preciso del sistema e a un esercizio
 | LRN-013 | Cooldown e token | `POST /sync` | due click ravvicinati | il secondo produce `429` gestito dalla UI |
 | LRN-014 | Filtro SQL vs JS | tabella | ispeziona l'HTML della pagina | le righe sono già filtrate dal server |
 | LRN-015 | Error tracking | Sentry | apri un evento e leggi breadcrumb e tag | `service`, `environment`, release = commit |
+| LRN-016 | SVG server-rendered | `web/src/components/TemperatureChart.tsx` | disabilita JavaScript e apri `/locations/roma` | il grafico resta visibile: nessun bundle client aggiunto |
+| LRN-017 | Tema senza flash | `web/src/app/layout.tsx` | salva il tema scuro, ricarica e osserva il primo paint | la classe `dark` è già presente: nessun lampo bianco |
 
 ## Milestone
 

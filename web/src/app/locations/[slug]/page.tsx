@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { cache } from "react";
 
 import ObservationsTable from "@/components/ObservationsTable";
+import TemperatureChart from "@/components/TemperatureChart";
 import {
   getLocations,
   getObservations,
@@ -49,7 +50,7 @@ export default async function LocationPage({
     locations = await loadLocations();
   } catch {
     return (
-      <div className="rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
+      <div className="rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900 dark:border-amber-700 dark:bg-amber-950/50 dark:text-amber-200">
         <p className="font-medium">Backend non raggiungibile o in avvio.</p>
         <p className="mt-1">
           Il primo risveglio di Render può richiedere 30–60 secondi.
@@ -105,21 +106,21 @@ export default async function LocationPage({
       <header>
         <Link
           href="/"
-          className="text-sm font-medium text-slate-500 hover:text-slate-900"
+          className="text-sm font-medium text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100"
         >
           ← Torna alla dashboard
         </Link>
-        <h1 className="mt-2 text-2xl font-semibold tracking-tight text-slate-900">
+        <h1 className="mt-2 text-2xl font-semibold tracking-tight text-slate-900 dark:text-slate-100">
           {location.name}
         </h1>
-        <p className="mt-1 text-sm text-slate-600">
+        <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
           {location.lat.toFixed(4)}, {location.lon.toFixed(4)} · ultime 48 ore
           disponibili
         </p>
       </header>
 
       {readError ? (
-        <div className="rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
+        <div className="rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900 dark:border-amber-700 dark:bg-amber-950/50 dark:text-amber-200">
           <p className="font-medium">Dati non disponibili.</p>
           <p className="mt-1">
             {readError}. Riprova tra qualche secondo se il backend era in pausa.
@@ -138,9 +139,13 @@ export default async function LocationPage({
       </div>
 
       {items.length > 0 ? (
+        <TemperatureChart items={items} locationName={location.name} />
+      ) : null}
+
+      {items.length > 0 ? (
         <ObservationsTable items={items} />
       ) : (
-        <div className="rounded-lg border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-600">
+        <div className="rounded-lg border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400">
           Nessuna osservazione per questa città nel periodo selezionato.
         </div>
       )}
@@ -150,9 +155,13 @@ export default async function LocationPage({
 
 function SummaryCard({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
-      <p className="text-xs uppercase tracking-wide text-slate-500">{label}</p>
-      <p className="mt-1 text-xl font-semibold text-slate-900">{value}</p>
+    <div className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+      <p className="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">
+        {label}
+      </p>
+      <p className="mt-1 text-xl font-semibold text-slate-900 dark:text-slate-100">
+        {value}
+      </p>
     </div>
   );
 }
