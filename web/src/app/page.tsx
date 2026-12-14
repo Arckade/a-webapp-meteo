@@ -5,6 +5,7 @@ import ObservationsTable from "@/components/ObservationsTable";
 import Pagination from "@/components/Pagination";
 import StatusBadge from "@/components/StatusBadge";
 import SyncCard from "@/components/SyncCard";
+import TemperatureChart from "@/components/TemperatureChart";
 import {
   ApiClientError,
   getLocations,
@@ -38,6 +39,7 @@ export default async function DashboardPage({
   const params = await searchParams;
 
   const location = first(params.location);
+  const selectedSlug = location.includes(",") ? "" : location;
   const from = first(params.from) || isoDateInRome(-2);
   const to = first(params.to) || isoDateInRome(2);
   const minTemp = first(params.min_temp_c);
@@ -53,7 +55,10 @@ export default async function DashboardPage({
   const limit = 50;
   const offset = (page - 1) * limit;
 
-  const [locationsResult, observationsResult, runsResult] =
+  const chartFrom = isoDateInRome(-1);
+  const chartTo = isoDateInRome(0);
+
+  const [locationsResult, observationsResult, runsResult, chartResult] =
     await Promise.allSettled([
       getLocations(),
       getObservations({
@@ -67,6 +72,15 @@ export default async function DashboardPage({
         offset,
       }),
       getSyncRuns(1),
+      selectedSlug
+        ? getObservations({
+            location: selectedSlug,
+            from: chartFrom,
+            to: chartTo,
+            order: "observed_at.asc",
+            limit: 500,
+          })
+        : Promise.resolve(null),
     ]);
 
   const locations =
@@ -75,6 +89,13 @@ export default async function DashboardPage({
     observationsResult.status === "fulfilled" ? observationsResult.value : null;
   const lastRun =
     runsResult.status === "fulfilled" ? (runsResult.value[0] ?? null) : null;
+  const chartItems =
+    chartResult.status === "fulfilled" && chartResult.value
+      ? chartResult.value.items
+      : [];
+  const selectedLocation = locations.find(
+    (item) => item.slug === selectedSlug,
+  );
   const readError = errorMessage(observationsResult);
   const readFailure =
     observationsResult.status === "rejected" ? observationsResult.reason : null;
@@ -119,6 +140,13 @@ export default async function DashboardPage({
         <div className="space-y-6">
           <FiltersForm locations={locations} values={filterValues} />
 
+          {!location ? (
+            <p className="text-sm text-slate-600 dark:text-slate-400">
+              Seleziona una città nei filtri per vedere il grafico della
+              temperatura e la scheda della città.
+            </p>
+          ) : null}
+
           {readError ? (
             <div className="rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900 dark:border-amber-700 dark:bg-amber-950/50 dark:text-amber-200">
               <p className="font-medium">
@@ -136,6 +164,13 @@ export default async function DashboardPage({
                 {invalidFilters ? "Azzera i filtri" : "Riprova"}
               </Link>
             </div>
+          ) : null}
+
+          {selectedLocation && chartItems.length > 0 ? (
+            <TemperatureChart
+              items={chartItems}
+              locationName={selectedLocation.name}
+            />
           ) : null}
 
           {observations && observations.total === 0 ? (

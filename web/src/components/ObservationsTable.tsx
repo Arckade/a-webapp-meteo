@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import type { Observation } from "@/lib/api";
 import {
   formatDateTime,
@@ -31,7 +33,12 @@ export default function ObservationsTable({
               className="hover:bg-slate-50 dark:hover:bg-slate-800/50"
             >
               <td className="whitespace-nowrap px-4 py-3 font-medium text-slate-900 dark:text-slate-100">
-                {item.location_name}
+                <Link
+                  href={`/locations/${item.location_slug}`}
+                  className="underline decoration-slate-300 underline-offset-2 hover:decoration-slate-900 focus-visible:decoration-slate-900 dark:decoration-slate-600 dark:hover:decoration-slate-100 dark:focus-visible:decoration-slate-100"
+                >
+                  {item.location_name}
+                </Link>
               </td>
               <td className="whitespace-nowrap px-4 py-3 text-slate-600 dark:text-slate-400">
                 {formatDateTime(item.observed_at)}

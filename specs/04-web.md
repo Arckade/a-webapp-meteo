@@ -2,8 +2,8 @@
 id: SPEC-WEB
 title: Webapp Next.js
 status: draft
-version: 0.4
-updated: 2026-12-10
+version: 0.5
+updated: 2026-12-14
 audience: [human, llm]
 ---
 
@@ -24,7 +24,7 @@ Next.js 15 App Router, TypeScript, Tailwind. Server Components per default; Clie
 
 | Rotta | Tipo | Contenuto |
 |---|---|---|
-| `/` | RSC | filtri, tabella osservazioni, card ultima sync, pulsante sync |
+| `/` | RSC | filtri, grafico temperatura per città selezionata, tabella osservazioni, card ultima sync, pulsante sync |
 | `/locations/[slug]` | RSC | riepilogo 48 h, grafico della temperatura e tabella della città; slug ignoto → pagina 404 (soft 404: con lo streaming Next può rispondere 200) |
 | `/stack` | RSC | stato di web, api, db, Sentry |
 | Server Action `syncNow` | azione | `POST /sync`, poi `revalidatePath` |
@@ -46,7 +46,9 @@ Query string = stato dei filtri:
 
 La tabella mostra 50 righe per pagina. Impaginazione e "azzera filtri" preservano o rimuovono i parametri in modo esplicito nell'URL.
 
-Componenti: `FiltersForm` (form `method="GET"`), `ObservationsTable`, `Pagination`, `SyncCard`, `StatusBadge`.
+Il grafico della temperatura compare quando il filtro `location` indica una sola città; usa le ultime 48 ore, come la scheda città, indipendentemente dagli altri filtri. Il nome della città nella tabella è un link a `/locations/[slug]`. Senza città selezionata la pagina indica di selezionarne una per vedere il grafico.
+
+Componenti: `FiltersForm` (form `method="GET"`), `ObservationsTable`, `Pagination`, `SyncCard`, `StatusBadge`, `TemperatureChart`.
 
 ## Pagina città `/locations/[slug]`
 
@@ -129,3 +131,4 @@ async function syncNow(): Promise<SyncResult>;
 | WEB-017 | Tema chiaro e scuro **MUST** essere applicati tramite la classe `dark` su `<html>`; senza preferenza salvata **MUST** seguire `prefers-color-scheme`. |
 | WEB-018 | La preferenza **MUST** essere persistita in `localStorage` e applicata prima del primo paint; il toggle **MUST** avere un nome accessibile. |
 | WEB-019 | Pagine e componenti **MUST** avere varianti `dark:` per sfondi, testi, bordi e stati semantici (successo, avviso, errore). |
+| WEB-020 | Con una sola città selezionata la dashboard **MUST** mostrare il grafico della temperatura; il nome città nella tabella **MUST** linkare a `/locations/[slug]`. |
